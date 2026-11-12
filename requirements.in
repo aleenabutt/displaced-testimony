@@ -1,0 +1,9 @@
+# top-level dependencies; requirements.txt holds the exact pinned versions
+pandas
+numpy
+scikit-learn
+statsmodels
+pyreadstat
+pyarrow
+matplotlib
+pytest

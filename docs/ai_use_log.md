@@ -1,0 +1,8 @@
+# AI-use log
+
+The AE2 brief permits AI only as the artefact. This log records what was built with AI assistance, so the
+boundary can be shown. Fill in the last column yourself: how you checked or changed the output.
+
+| Date | What | Tool | How I checked or changed it |
+|---|---|---|---|
+| 2026-11-12 | Project scaffolding: folder structure, `.gitignore`, `pyproject.toml`, README, docs templates, smoke test | Claude (via Desktop Commander) | |

@@ -1,0 +1,22 @@
+# ---- DATA: never committed (World Bank Microdata Library terms prohibit redistribution) ----
+data/*/*
+!data/*/.gitkeep
+# belt and braces: block data formats anywhere in the repo
+*.dta
+*.sav
+*.sas7bdat
+*.parquet
+*.feather
+*.zip
+# ---- CORPUS: copyrighted papers and reports being coded ----
+corpus/*
+!corpus/.gitkeep
+# ---- NOTEBOOKS: outputs can display respondent-level rows, so notebooks stay local ----
+notebooks/
+# ---- environment and system files ----
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
