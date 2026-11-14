@@ -11,3 +11,4 @@ Every design decision that affects results or compliance, with the reason. Dates
 | 2026-11-12 | Cluster GPS file not retained | Commitment in ethics self-assessment form | Ethics self-assessment form |
 | 2026-11-14 | EHCVM CSV files moved from the iCloud-synced Desktop into data/raw/; cluster GPS file deleted | Ethics form: data stored locally, GPS not used | Ethics self-assessment form |
 | 2026-11-14 | SHA-256 checksums of all 51 raw files recorded in docs/raw_manifest.sha256 | Shows raw data are never altered (methodology §3.5) | Proposal §3.5 |
+| 2026-11-14 | Stata version adopted as the single raw source; CSV copy deleted; manifest regenerated (51 .dta files) | Stata keeps variable and value labels needed to map categorical PMT inputs; one raw copy avoids reading the wrong file | — |
