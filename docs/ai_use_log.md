@@ -6,3 +6,4 @@ boundary can be shown. Fill in the last column yourself: how you checked or chan
 | Date | What | Tool | How I checked or changed it |
 |---|---|---|---|
 | 2026-11-12 | Project scaffolding: folder structure, `.gitignore`, `pyproject.toml`, README, docs templates, smoke test | Claude (via Desktop Commander) | |
+| 2026-11-14 | Moved EHCVM files into data/raw/, deleted GPS file, generated checksum manifest, updated docs | Claude (via Desktop Commander) | |

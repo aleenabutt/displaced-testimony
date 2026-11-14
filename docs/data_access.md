@@ -14,7 +14,7 @@
 5. Do **not** keep the cluster GPS file. The ethics self-assessment states it will not be used.
 6. Record the download date below. The provider asks that citations include it.
 
-**Downloaded on:** _________________
+**Downloaded on:** 2026-11-14 (CSV format). Moved out of the iCloud-synced Desktop into data/raw/ on 2026-11-14; cluster GPS file deleted.
 
 ## Terms followed in this project
 
