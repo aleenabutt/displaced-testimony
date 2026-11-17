@@ -22,6 +22,14 @@ pip install -e .
 pytest
 ```
 
+## Build the household table
+
+```bash
+python -m displaced_testimony.ingest   # writes data/interim/households.parquet
+```
+
+Schema: `src/displaced_testimony/schema.py`. PMT input mapping: [`docs/pmt_inputs.md`](docs/pmt_inputs.md).
+
 ## Layout
 
 ```
