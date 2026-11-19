@@ -20,3 +20,9 @@ Every design decision that affects results or compliance, with the reason. Dates
 | 2026-11-17 | Member aggregates use residents only (`resid == 1`); resident counts equal `hhsize` in every household | Matches the survey's household definition | — |
 | 2026-11-17 | Dependency measured as dependent share = (age 0–14 + 65+) / hhsize, not a dependency ratio | Ratio is undefined for households with no working-age member | — |
 | 2026-11-17 | Drinking water uses the dry-season indicator (`eauboi_ss`) only; rabbits and shocks excluded from the PMT inputs | One water measure avoids near-duplicate inputs; rabbits are rare; shocks are not standard PMT inputs | — |
+| 2026-11-19 | Starting corpus fixed at 20 documents (22 files) in three folders matching the §3.2 source types; inclusion criteria C1–C3 = the three source-type definitions; list in docs/corpus_log.md | Purposive sampling to locate justifications (proposal §3.2); written criteria support the reliability protocol (§3.5) | Proposal §3.2, §3.5 |
+| 2026-11-19 | HRW *Automated Neglect* annexes (letters and responses) kept with the main report | They are part of the published report | — |
+| 2026-11-19 | ICRC data-protection handbook kept whole rather than selected chapters | Open access as a single file; selection of passages is part of coding | — |
+| 2026-11-19 | GTS Somalia: December 2022 Cash Barometer chosen from three Somalia reports | Has a dedicated section (§7) on coverage versus perceived fairness of targeting (Feb 2022 bulletin and Jul 2023 qualitative report not used) | — |
+| 2026-11-19 | Aiken et al. replication repository logged as a corpus item but not downloaded | No licence (CLAUDE.md rule 5) | — |
+| 2026-11-19 | UNHCR data-protection policy taken from the Internet Archive copy of the Refworld PDF | Refworld blocks direct download; the archived file is the Refworld original | — |
