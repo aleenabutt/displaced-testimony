@@ -1,0 +1,3 @@
+weight,n_households,n_parameters,rank,r2_in_sample,r2_cv,n_folds,seed,benchmark_r2
+household,6171,60,58,0.5869128017628206,0.5700025480820293,5,0,0.48
+person,6171,60,58,0.5366554497760025,0.5125794978418854,5,0,0.48
