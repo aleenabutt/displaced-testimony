@@ -116,8 +116,9 @@ def fig_break_even_by_coverage(be: pd.DataFrame, noise: str = "medium",
 def save(fig: plt.Figure, stem: str, out_dir: Path = FIG_DIR) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = [out_dir / f"{stem}.png", out_dir / f"{stem}.pdf"]
-    fig.savefig(paths[0], dpi=300, bbox_inches="tight")
-    fig.savefig(paths[1], bbox_inches="tight")
+    fig.savefig(paths[0], dpi=300, bbox_inches="tight", metadata={"Software": None})
+    # no creation timestamp, so the PDF is byte-identical on every run
+    fig.savefig(paths[1], bbox_inches="tight", metadata={"CreationDate": None, "Producer": None})
     plt.close(fig)
     return paths
 
