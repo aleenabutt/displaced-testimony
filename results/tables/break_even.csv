@@ -1,0 +1,181 @@
+spec,pattern,size,noise,comparator,comparator_exclusion,self_report_exclusion_at_0,break_even_rate,status
+"primary: household, poorest 29%",uniform,proportional,low,pmt_oof,0.3793483212716492,0.07216095386229138,,not reached
+"primary: household, poorest 29%",uniform,proportional,low,ml_random,0.5129090380361099,0.07216095386229138,,not reached
+"primary: household, poorest 29%",uniform,proportional,low,ml_structured,0.5318311126945393,0.07216095386229138,,not reached
+"primary: household, poorest 29%",uniform,proportional,medium,pmt_oof,0.3793483212716492,0.17289259774785654,,not reached
+"primary: household, poorest 29%",uniform,proportional,medium,ml_random,0.5129090380361099,0.17289259774785654,,not reached
+"primary: household, poorest 29%",uniform,proportional,medium,ml_structured,0.5318311126945393,0.17289259774785654,,not reached
+"primary: household, poorest 29%",uniform,proportional,high,pmt_oof,0.3793483212716492,0.30544090490586384,,not reached
+"primary: household, poorest 29%",uniform,proportional,high,ml_random,0.5129090380361099,0.30544090490586384,,not reached
+"primary: household, poorest 29%",uniform,proportional,high,ml_structured,0.5318311126945393,0.30544090490586384,,not reached
+"primary: household, poorest 29%",uniform,claim_poor,low,pmt_oof,0.3793483212716492,0.07216095386229138,0.27877046437415665,crossed
+"primary: household, poorest 29%",uniform,claim_poor,low,ml_random,0.5129090380361099,0.07216095386229138,0.5802756177890125,crossed
+"primary: household, poorest 29%",uniform,claim_poor,low,ml_structured,0.5318311126945393,0.07216095386229138,0.6615460951114468,crossed
+"primary: household, poorest 29%",uniform,claim_poor,medium,pmt_oof,0.3793483212716492,0.17289259774785654,0.2508698165589215,crossed
+"primary: household, poorest 29%",uniform,claim_poor,medium,ml_random,0.5129090380361099,0.17289259774785654,0.532592650300369,crossed
+"primary: household, poorest 29%",uniform,claim_poor,medium,ml_structured,0.5318311126945393,0.17289259774785654,0.5986642058319845,crossed
+"primary: household, poorest 29%",uniform,claim_poor,high,pmt_oof,0.3793483212716492,0.30544090490586384,0.1352415557071759,crossed
+"primary: household, poorest 29%",uniform,claim_poor,high,ml_random,0.5129090380361099,0.30544090490586384,0.43341989360533334,crossed
+"primary: household, poorest 29%",uniform,claim_poor,high,ml_structured,0.5318311126945393,0.30544090490586384,0.48684276614139915,crossed
+"primary: household, poorest 29%",concentrated,proportional,low,pmt_oof,0.3793483212716492,0.07216095386229138,,not reached
+"primary: household, poorest 29%",concentrated,proportional,low,ml_random,0.5129090380361099,0.07216095386229138,,not reached
+"primary: household, poorest 29%",concentrated,proportional,low,ml_structured,0.5318311126945393,0.07216095386229138,,not reached
+"primary: household, poorest 29%",concentrated,proportional,medium,pmt_oof,0.3793483212716492,0.17289259774785654,,not reached
+"primary: household, poorest 29%",concentrated,proportional,medium,ml_random,0.5129090380361099,0.17289259774785654,,not reached
+"primary: household, poorest 29%",concentrated,proportional,medium,ml_structured,0.5318311126945393,0.17289259774785654,,not reached
+"primary: household, poorest 29%",concentrated,proportional,high,pmt_oof,0.3793483212716492,0.30544090490586384,0.23713551892889825,crossed
+"primary: household, poorest 29%",concentrated,proportional,high,ml_random,0.5129090380361099,0.30544090490586384,,not reached
+"primary: household, poorest 29%",concentrated,proportional,high,ml_structured,0.5318311126945393,0.30544090490586384,,not reached
+"primary: household, poorest 29%",concentrated,claim_poor,low,pmt_oof,0.3793483212716492,0.07216095386229138,0.1789541157852101,crossed
+"primary: household, poorest 29%",concentrated,claim_poor,low,ml_random,0.5129090380361099,0.07216095386229138,0.3043415492473333,crossed
+"primary: household, poorest 29%",concentrated,claim_poor,low,ml_structured,0.5318311126945393,0.07216095386229138,0.3286764360305282,crossed
+"primary: household, poorest 29%",concentrated,claim_poor,medium,pmt_oof,0.3793483212716492,0.17289259774785654,0.1776204994810805,crossed
+"primary: household, poorest 29%",concentrated,claim_poor,medium,ml_random,0.5129090380361099,0.17289259774785654,0.3048832027646796,crossed
+"primary: household, poorest 29%",concentrated,claim_poor,medium,ml_structured,0.5318311126945393,0.17289259774785654,0.32889352940156924,crossed
+"primary: household, poorest 29%",concentrated,claim_poor,high,pmt_oof,0.3793483212716492,0.30544090490586384,0.1276143282739498,crossed
+"primary: household, poorest 29%",concentrated,claim_poor,high,ml_random,0.5129090380361099,0.30544090490586384,0.2983575689475846,crossed
+"primary: household, poorest 29%",concentrated,claim_poor,high,ml_structured,0.5318311126945393,0.30544090490586384,0.3241349882383683,crossed
+"secondary: person, poorest 10%",uniform,proportional,low,pmt_oof,0.6525146814274649,0.1246607879545432,,not reached
+"secondary: person, poorest 10%",uniform,proportional,low,ml_random,0.7296899008196249,0.1246607879545432,,not reached
+"secondary: person, poorest 10%",uniform,proportional,low,ml_structured,0.7826149280470529,0.1246607879545432,,not reached
+"secondary: person, poorest 10%",uniform,proportional,medium,pmt_oof,0.6525146814274649,0.288896009287657,,not reached
+"secondary: person, poorest 10%",uniform,proportional,medium,ml_random,0.7296899008196249,0.288896009287657,,not reached
+"secondary: person, poorest 10%",uniform,proportional,medium,ml_structured,0.7826149280470529,0.288896009287657,,not reached
+"secondary: person, poorest 10%",uniform,proportional,high,pmt_oof,0.6525146814274649,0.4907343545718792,,not reached
+"secondary: person, poorest 10%",uniform,proportional,high,ml_random,0.7296899008196249,0.4907343545718792,,not reached
+"secondary: person, poorest 10%",uniform,proportional,high,ml_structured,0.7826149280470529,0.4907343545718792,,not reached
+"secondary: person, poorest 10%",uniform,claim_poor,low,pmt_oof,0.6525146814274649,0.1246607879545432,0.2425203659213661,crossed
+"secondary: person, poorest 10%",uniform,claim_poor,low,ml_random,0.7296899008196249,0.1246607879545432,0.37614098306684646,crossed
+"secondary: person, poorest 10%",uniform,claim_poor,low,ml_structured,0.7826149280470529,0.1246607879545432,0.5709154462995263,crossed
+"secondary: person, poorest 10%",uniform,claim_poor,medium,pmt_oof,0.6525146814274649,0.288896009287657,0.21775827694952382,crossed
+"secondary: person, poorest 10%",uniform,claim_poor,medium,ml_random,0.7296899008196249,0.288896009287657,0.3405769762044296,crossed
+"secondary: person, poorest 10%",uniform,claim_poor,medium,ml_structured,0.7826149280470529,0.288896009287657,0.5064040305915277,crossed
+"secondary: person, poorest 10%",uniform,claim_poor,high,pmt_oof,0.6525146814274649,0.4907343545718792,0.1615300843196567,crossed
+"secondary: person, poorest 10%",uniform,claim_poor,high,ml_random,0.7296899008196249,0.4907343545718792,0.2884398477526846,crossed
+"secondary: person, poorest 10%",uniform,claim_poor,high,ml_structured,0.7826149280470529,0.4907343545718792,0.4267547548917036,crossed
+"secondary: person, poorest 10%",concentrated,proportional,low,pmt_oof,0.6525146814274649,0.1246607879545432,,not reached
+"secondary: person, poorest 10%",concentrated,proportional,low,ml_random,0.7296899008196249,0.1246607879545432,,not reached
+"secondary: person, poorest 10%",concentrated,proportional,low,ml_structured,0.7826149280470529,0.1246607879545432,,not reached
+"secondary: person, poorest 10%",concentrated,proportional,medium,pmt_oof,0.6525146814274649,0.288896009287657,,not reached
+"secondary: person, poorest 10%",concentrated,proportional,medium,ml_random,0.7296899008196249,0.288896009287657,,not reached
+"secondary: person, poorest 10%",concentrated,proportional,medium,ml_structured,0.7826149280470529,0.288896009287657,,not reached
+"secondary: person, poorest 10%",concentrated,proportional,high,pmt_oof,0.6525146814274649,0.4907343545718792,,not reached
+"secondary: person, poorest 10%",concentrated,proportional,high,ml_random,0.7296899008196249,0.4907343545718792,,not reached
+"secondary: person, poorest 10%",concentrated,proportional,high,ml_structured,0.7826149280470529,0.4907343545718792,,not reached
+"secondary: person, poorest 10%",concentrated,claim_poor,low,pmt_oof,0.6525146814274649,0.1246607879545432,0.19150528406290962,crossed
+"secondary: person, poorest 10%",concentrated,claim_poor,low,ml_random,0.7296899008196249,0.1246607879545432,0.26958638629813225,crossed
+"secondary: person, poorest 10%",concentrated,claim_poor,low,ml_structured,0.7826149280470529,0.1246607879545432,0.3525927670422706,crossed
+"secondary: person, poorest 10%",concentrated,claim_poor,medium,pmt_oof,0.6525146814274649,0.288896009287657,0.18742703529118954,crossed
+"secondary: person, poorest 10%",concentrated,claim_poor,medium,ml_random,0.7296899008196249,0.288896009287657,0.26673769269584735,crossed
+"secondary: person, poorest 10%",concentrated,claim_poor,medium,ml_structured,0.7826149280470529,0.288896009287657,0.353289556699386,crossed
+"secondary: person, poorest 10%",concentrated,claim_poor,high,pmt_oof,0.6525146814274649,0.4907343545718792,0.17658346253491075,crossed
+"secondary: person, poorest 10%",concentrated,claim_poor,high,ml_random,0.7296899008196249,0.4907343545718792,0.271166557010872,crossed
+"secondary: person, poorest 10%",concentrated,claim_poor,high,ml_structured,0.7826149280470529,0.4907343545718792,0.35153284235669574,crossed
+"secondary: person, poorest 20%",uniform,proportional,low,pmt_oof,0.5016252420707037,0.09072559365536065,,not reached
+"secondary: person, poorest 20%",uniform,proportional,low,ml_random,0.6094995085571827,0.09072559365536065,,not reached
+"secondary: person, poorest 20%",uniform,proportional,low,ml_structured,0.6568166946593028,0.09072559365536065,,not reached
+"secondary: person, poorest 20%",uniform,proportional,medium,pmt_oof,0.5016252420707037,0.21730400836975816,,not reached
+"secondary: person, poorest 20%",uniform,proportional,medium,ml_random,0.6094995085571827,0.21730400836975816,,not reached
+"secondary: person, poorest 20%",uniform,proportional,medium,ml_structured,0.6568166946593028,0.21730400836975816,,not reached
+"secondary: person, poorest 20%",uniform,proportional,high,pmt_oof,0.5016252420707037,0.38196378510685264,,not reached
+"secondary: person, poorest 20%",uniform,proportional,high,ml_random,0.6094995085571827,0.38196378510685264,,not reached
+"secondary: person, poorest 20%",uniform,proportional,high,ml_structured,0.6568166946593028,0.38196378510685264,,not reached
+"secondary: person, poorest 20%",uniform,claim_poor,low,pmt_oof,0.5016252420707037,0.09072559365536065,0.29078774265230795,crossed
+"secondary: person, poorest 20%",uniform,claim_poor,low,ml_random,0.6094995085571827,0.09072559365536065,0.5330852864666924,crossed
+"secondary: person, poorest 20%",uniform,claim_poor,low,ml_structured,0.6568166946593028,0.09072559365536065,0.7403698224303747,crossed
+"secondary: person, poorest 20%",uniform,claim_poor,medium,pmt_oof,0.5016252420707037,0.21730400836975816,0.26229230602583553,crossed
+"secondary: person, poorest 20%",uniform,claim_poor,medium,ml_random,0.6094995085571827,0.21730400836975816,0.47434195959565617,crossed
+"secondary: person, poorest 20%",uniform,claim_poor,medium,ml_structured,0.6568166946593028,0.21730400836975816,0.6508044238030788,crossed
+"secondary: person, poorest 20%",uniform,claim_poor,high,pmt_oof,0.5016252420707037,0.38196378510685264,0.17027921927859982,crossed
+"secondary: person, poorest 20%",uniform,claim_poor,high,ml_random,0.6094995085571827,0.38196378510685264,0.3776747287914448,crossed
+"secondary: person, poorest 20%",uniform,claim_poor,high,ml_structured,0.6568166946593028,0.38196378510685264,0.5187634368663148,crossed
+"secondary: person, poorest 20%",concentrated,proportional,low,pmt_oof,0.5016252420707037,0.09072559365536065,,not reached
+"secondary: person, poorest 20%",concentrated,proportional,low,ml_random,0.6094995085571827,0.09072559365536065,,not reached
+"secondary: person, poorest 20%",concentrated,proportional,low,ml_structured,0.6568166946593028,0.09072559365536065,,not reached
+"secondary: person, poorest 20%",concentrated,proportional,medium,pmt_oof,0.5016252420707037,0.21730400836975816,,not reached
+"secondary: person, poorest 20%",concentrated,proportional,medium,ml_random,0.6094995085571827,0.21730400836975816,,not reached
+"secondary: person, poorest 20%",concentrated,proportional,medium,ml_structured,0.6568166946593028,0.21730400836975816,,not reached
+"secondary: person, poorest 20%",concentrated,proportional,high,pmt_oof,0.5016252420707037,0.38196378510685264,0.4243808868901066,crossed
+"secondary: person, poorest 20%",concentrated,proportional,high,ml_random,0.6094995085571827,0.38196378510685264,,not reached
+"secondary: person, poorest 20%",concentrated,proportional,high,ml_structured,0.6568166946593028,0.38196378510685264,,not reached
+"secondary: person, poorest 20%",concentrated,claim_poor,low,pmt_oof,0.5016252420707037,0.09072559365536065,0.20420056229470973,crossed
+"secondary: person, poorest 20%",concentrated,claim_poor,low,ml_random,0.6094995085571827,0.09072559365536065,0.31683213250234044,crossed
+"secondary: person, poorest 20%",concentrated,claim_poor,low,ml_structured,0.6568166946593028,0.09072559365536065,0.385922104243773,crossed
+"secondary: person, poorest 20%",concentrated,claim_poor,medium,pmt_oof,0.5016252420707037,0.21730400836975816,0.20198371430655324,crossed
+"secondary: person, poorest 20%",concentrated,claim_poor,medium,ml_random,0.6094995085571827,0.21730400836975816,0.3128925205865121,crossed
+"secondary: person, poorest 20%",concentrated,claim_poor,medium,ml_structured,0.6568166946593028,0.21730400836975816,0.3814682276283086,crossed
+"secondary: person, poorest 20%",concentrated,claim_poor,high,pmt_oof,0.5016252420707037,0.38196378510685264,0.16964082484485135,crossed
+"secondary: person, poorest 20%",concentrated,claim_poor,high,ml_random,0.6094995085571827,0.38196378510685264,0.30417949338547123,crossed
+"secondary: person, poorest 20%",concentrated,claim_poor,high,ml_structured,0.6568166946593028,0.38196378510685264,0.376919707376604,crossed
+"secondary: person, poorest 30%",uniform,proportional,low,pmt_oof,0.39673807515507864,0.07312249057033074,,not reached
+"secondary: person, poorest 30%",uniform,proportional,low,ml_random,0.5167637670896161,0.07312249057033074,,not reached
+"secondary: person, poorest 30%",uniform,proportional,low,ml_structured,0.5427298749690714,0.07312249057033074,,not reached
+"secondary: person, poorest 30%",uniform,proportional,medium,pmt_oof,0.39673807515507864,0.17699658306186905,,not reached
+"secondary: person, poorest 30%",uniform,proportional,medium,ml_random,0.5167637670896161,0.17699658306186905,,not reached
+"secondary: person, poorest 30%",uniform,proportional,medium,ml_structured,0.5427298749690714,0.17699658306186905,,not reached
+"secondary: person, poorest 30%",uniform,proportional,high,pmt_oof,0.39673807515507864,0.3147784214604889,,not reached
+"secondary: person, poorest 30%",uniform,proportional,high,ml_random,0.5167637670896161,0.3147784214604889,,not reached
+"secondary: person, poorest 30%",uniform,proportional,high,ml_structured,0.5427298749690714,0.3147784214604889,,not reached
+"secondary: person, poorest 30%",uniform,claim_poor,low,pmt_oof,0.39673807515507864,0.07312249057033074,0.32879213208776353,crossed
+"secondary: person, poorest 30%",uniform,claim_poor,low,ml_random,0.5167637670896161,0.07312249057033074,0.666114188776118,crossed
+"secondary: person, poorest 30%",uniform,claim_poor,low,ml_structured,0.5427298749690714,0.07312249057033074,0.7896031707453814,crossed
+"secondary: person, poorest 30%",uniform,claim_poor,medium,pmt_oof,0.39673807515507864,0.17699658306186905,0.2933630114052201,crossed
+"secondary: person, poorest 30%",uniform,claim_poor,medium,ml_random,0.5167637670896161,0.17699658306186905,0.5821421794087122,crossed
+"secondary: person, poorest 30%",uniform,claim_poor,medium,ml_structured,0.5427298749690714,0.17699658306186905,0.690988489220974,crossed
+"secondary: person, poorest 30%",uniform,claim_poor,high,pmt_oof,0.39673807515507864,0.3147784214604889,0.1718767595072214,crossed
+"secondary: person, poorest 30%",uniform,claim_poor,high,ml_random,0.5167637670896161,0.3147784214604889,0.46339155486389155,crossed
+"secondary: person, poorest 30%",uniform,claim_poor,high,ml_structured,0.5427298749690714,0.3147784214604889,0.5479233388344432,crossed
+"secondary: person, poorest 30%",concentrated,proportional,low,pmt_oof,0.39673807515507864,0.07312249057033074,,not reached
+"secondary: person, poorest 30%",concentrated,proportional,low,ml_random,0.5167637670896161,0.07312249057033074,,not reached
+"secondary: person, poorest 30%",concentrated,proportional,low,ml_structured,0.5427298749690714,0.07312249057033074,,not reached
+"secondary: person, poorest 30%",concentrated,proportional,medium,pmt_oof,0.39673807515507864,0.17699658306186905,,not reached
+"secondary: person, poorest 30%",concentrated,proportional,medium,ml_random,0.5167637670896161,0.17699658306186905,,not reached
+"secondary: person, poorest 30%",concentrated,proportional,medium,ml_structured,0.5427298749690714,0.17699658306186905,,not reached
+"secondary: person, poorest 30%",concentrated,proportional,high,pmt_oof,0.39673807515507864,0.3147784214604889,0.2878502144575609,crossed
+"secondary: person, poorest 30%",concentrated,proportional,high,ml_random,0.5167637670896161,0.3147784214604889,,not reached
+"secondary: person, poorest 30%",concentrated,proportional,high,ml_structured,0.5427298749690714,0.3147784214604889,,not reached
+"secondary: person, poorest 30%",concentrated,claim_poor,low,pmt_oof,0.39673807515507864,0.07312249057033074,0.19749275980654205,crossed
+"secondary: person, poorest 30%",concentrated,claim_poor,low,ml_random,0.5167637670896161,0.07312249057033074,0.32764152231202803,crossed
+"secondary: person, poorest 30%",concentrated,claim_poor,low,ml_structured,0.5427298749690714,0.07312249057033074,0.3631894827546412,crossed
+"secondary: person, poorest 30%",concentrated,claim_poor,medium,pmt_oof,0.39673807515507864,0.17699658306186905,0.1979881059749646,crossed
+"secondary: person, poorest 30%",concentrated,claim_poor,medium,ml_random,0.5167637670896161,0.17699658306186905,0.32635085396410457,crossed
+"secondary: person, poorest 30%",concentrated,claim_poor,medium,ml_structured,0.5427298749690714,0.17699658306186905,0.36099507341853954,crossed
+"secondary: person, poorest 30%",concentrated,claim_poor,high,pmt_oof,0.39673807515507864,0.3147784214604889,0.14936289112311446,crossed
+"secondary: person, poorest 30%",concentrated,claim_poor,high,ml_random,0.5167637670896161,0.3147784214604889,0.31423180699968006,crossed
+"secondary: person, poorest 30%",concentrated,claim_poor,high,ml_structured,0.5427298749690714,0.3147784214604889,0.3517622743874565,crossed
+"secondary: person, poverty line",uniform,proportional,low,pmt_oof,0.2880820484553229,0.0573149247591749,,not reached
+"secondary: person, poverty line",uniform,proportional,low,ml_random,0.39217336055320395,0.0573149247591749,,not reached
+"secondary: person, poverty line",uniform,proportional,low,ml_structured,0.40394030101130446,0.0573149247591749,,not reached
+"secondary: person, poverty line",uniform,proportional,medium,pmt_oof,0.2880820484553229,0.1352596518935722,,not reached
+"secondary: person, poverty line",uniform,proportional,medium,ml_random,0.39217336055320395,0.1352596518935722,,not reached
+"secondary: person, poverty line",uniform,proportional,medium,ml_structured,0.40394030101130446,0.1352596518935722,,not reached
+"secondary: person, poverty line",uniform,proportional,high,pmt_oof,0.2880820484553229,0.2332016891710146,,not reached
+"secondary: person, poverty line",uniform,proportional,high,ml_random,0.39217336055320395,0.2332016891710146,,not reached
+"secondary: person, poverty line",uniform,proportional,high,ml_structured,0.40394030101130446,0.2332016891710146,,not reached
+"secondary: person, poverty line",uniform,claim_poor,low,pmt_oof,0.2880820484553229,0.0573149247591749,0.3848456178473372,crossed
+"secondary: person, poverty line",uniform,claim_poor,low,ml_random,0.39217336055320395,0.0573149247591749,0.7602700789626686,crossed
+"secondary: person, poverty line",uniform,claim_poor,low,ml_structured,0.40394030101130446,0.0573149247591749,0.8348066016718843,crossed
+"secondary: person, poverty line",uniform,claim_poor,medium,pmt_oof,0.2880820484553229,0.1352596518935722,0.3440755375546667,crossed
+"secondary: person, poverty line",uniform,claim_poor,medium,ml_random,0.39217336055320395,0.1352596518935722,0.6884727280100852,crossed
+"secondary: person, poverty line",uniform,claim_poor,medium,ml_structured,0.40394030101130446,0.1352596518935722,0.7413779625151946,crossed
+"secondary: person, poverty line",uniform,claim_poor,high,pmt_oof,0.2880820484553229,0.2332016891710146,0.18476042714185556,crossed
+"secondary: person, poverty line",uniform,claim_poor,high,ml_random,0.39217336055320395,0.2332016891710146,0.5500792088694876,crossed
+"secondary: person, poverty line",uniform,claim_poor,high,ml_structured,0.40394030101130446,0.2332016891710146,0.6033098401189502,crossed
+"secondary: person, poverty line",concentrated,proportional,low,pmt_oof,0.2880820484553229,0.0573149247591749,,not reached
+"secondary: person, poverty line",concentrated,proportional,low,ml_random,0.39217336055320395,0.0573149247591749,,not reached
+"secondary: person, poverty line",concentrated,proportional,low,ml_structured,0.40394030101130446,0.0573149247591749,,not reached
+"secondary: person, poverty line",concentrated,proportional,medium,pmt_oof,0.2880820484553229,0.1352596518935722,,not reached
+"secondary: person, poverty line",concentrated,proportional,medium,ml_random,0.39217336055320395,0.1352596518935722,,not reached
+"secondary: person, poverty line",concentrated,proportional,medium,ml_structured,0.40394030101130446,0.1352596518935722,,not reached
+"secondary: person, poverty line",concentrated,proportional,high,pmt_oof,0.2880820484553229,0.2332016891710146,0.22011621356733227,crossed
+"secondary: person, poverty line",concentrated,proportional,high,ml_random,0.39217336055320395,0.2332016891710146,,not reached
+"secondary: person, poverty line",concentrated,proportional,high,ml_structured,0.40394030101130446,0.2332016891710146,,not reached
+"secondary: person, poverty line",concentrated,claim_poor,low,pmt_oof,0.2880820484553229,0.0573149247591749,0.18583401715901768,crossed
+"secondary: person, poverty line",concentrated,claim_poor,low,ml_random,0.39217336055320395,0.0573149247591749,0.29533722561067777,crossed
+"secondary: person, poverty line",concentrated,claim_poor,low,ml_structured,0.40394030101130446,0.0573149247591749,0.3103106146192009,crossed
+"secondary: person, poverty line",concentrated,claim_poor,medium,pmt_oof,0.2880820484553229,0.1352596518935722,0.18261121051638396,crossed
+"secondary: person, poverty line",concentrated,claim_poor,medium,ml_random,0.39217336055320395,0.1352596518935722,0.2944047279779067,crossed
+"secondary: person, poverty line",concentrated,claim_poor,medium,ml_structured,0.40394030101130446,0.1352596518935722,0.3094093019758128,crossed
+"secondary: person, poverty line",concentrated,claim_poor,high,pmt_oof,0.2880820484553229,0.2332016891710146,0.12629271071596215,crossed
+"secondary: person, poverty line",concentrated,claim_poor,high,ml_random,0.39217336055320395,0.2332016891710146,0.28722311180067656,crossed
+"secondary: person, poverty line",concentrated,claim_poor,high,ml_structured,0.40394030101130446,0.2332016891710146,0.3039583813418396,crossed
