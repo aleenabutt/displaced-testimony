@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from displaced_testimony import evaluate, pmt, selfreport, sweep, synthetic
+from displaced_testimony import evaluate, mlpmt, pmt, selfreport, sweep, synthetic
 
 
 @pytest.fixture
@@ -108,16 +108,21 @@ def test_break_even_edge_cases():
     assert not_reached["status"] == "not reached" and np.isnan(not_reached["break_even_rate"])
 
 
-def test_run_sweep_end_to_end_on_synthetic():
+@pytest.mark.parametrize("with_mlpmt", [True, False])
+def test_run_sweep_end_to_end_on_synthetic(with_mlpmt):
     hh = synthetic.make_synthetic_households(seed=1, n_clusters=40)
     _, oof = pmt.cross_validated(hh, seed=0)
     df = hh.assign(pmt_oof=oof)
+    if with_mlpmt:
+        df = df.assign(mlpmt_oof=mlpmt.cross_validated(hh, seed=0)[1])
     long = sweep.run_sweep(df, n_seeds=1, step=0.5, noise_levels={"low": 0.1})
     curves = sweep.summarise(long)
     be = sweep.break_even(curves)
+    comps = set(sweep.COMPARATORS) if with_mlpmt else set(sweep.COMPARATORS) - {"mlpmt_oof"}
     n_specs = 5
-    assert set(curves["channel"]) == {"self_report", *sweep.COMPARATORS}
-    assert len(be) == n_specs * 2 * 2 * 1 * 3      # specs x patterns x sizes x noise x comparators
+    assert set(curves["channel"]) == {"self_report", *comps}
+    assert set(be["comparator"]) == comps
+    assert len(be) == n_specs * 2 * 2 * 1 * len(comps)  # specs x patterns x sizes x noise x comparators
     assert set(be["status"]) <= {"crossed", "not reached", "self-report never better"}
 
 

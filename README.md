@@ -5,7 +5,8 @@ London), Aleena Butt. Supervisor: Anees Baqir.
 
 The artefact rebuilds a humanitarian cash-transfer targeting pipeline on the Togo EHCVM 2018/19 household survey and
 compares three allocation channels — a proxy means test (PMT), a machine-learning (ML) channel calibrated to published
-accuracy, and a modelled self-report channel — across assumed rates of strategic misreporting. It answers the
+accuracy, and a modelled self-report channel — across assumed rates of strategic misreporting. A gradient-boosted PMT,
+trained on the same survey inputs as the linear PMT, is included as a supplementary comparator. It answers the
 dissertation's third research question: **under what rates of strategic misreporting would excluding self-report be
 justified on the targeting systems' own efficiency terms?** The output is a set of *break-even* misreporting rates: the
 share of households who would have to misreport before self-report targets the poor worse than each model.
@@ -22,7 +23,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .
-pytest                      # 47 tests, synthetic data only, ~3 s
+pytest                      # 54 tests, synthetic data only, ~15 s
 ```
 
 **Requires Python 3.12 or later** (the pinned versions do not install on 3.11). Tested with Python 3.12 and 3.14
@@ -40,6 +41,7 @@ environment; if needed, create it with a specific version, e.g. `python3.12 -m v
 ```bash
 python -m displaced_testimony.ingest     # household table      -> data/interim/households.parquet
 python -m displaced_testimony.pmt        # proxy means test     -> data/interim/pmt_scores.parquet, results/tables/pmt_fit.csv
+python -m displaced_testimony.mlpmt      # boosted PMT          -> data/interim/mlpmt_scores.parquet, results/tables/mlpmt_fit.csv
 python -m displaced_testimony.channels   # calibrated ML channel -> data/interim/ml_scores.parquet, results/tables/channel_evaluation.csv, ml_calibration.csv
 python -m displaced_testimony.sweep      # misreporting sweep   -> results/tables/sweep_curves.csv, break_even.csv
 python -m displaced_testimony.figures    # figures              -> results/figures/*.png, *.pdf
@@ -51,7 +53,7 @@ Sensitivity analysis (households with at least one phone owner; writes `*_phone.
 python -m displaced_testimony.sweep --subset phone
 ```
 
-The whole pipeline runs in well under a minute. All random draws use fixed seeds, so the tables in `results/` are
+The whole pipeline runs in about a minute. All random draws use fixed seeds, so the tables in `results/` are
 regenerated exactly. Every command prints aggregate summaries only; no household-level records are displayed.
 
 ## What each stage does
@@ -60,6 +62,7 @@ regenerated exactly. Every command prints aggregate summaries only; no household
 |---|---|---|
 | Ingest | `ingest.py`, `schema.py` | Reads the harmonised welfare, household, individual and weights files; builds one validated row per household (6,171 households, 540 clusters) with consumption, survey weights and PMT inputs. Reproduces the published weighted poverty headcount (45.5%). |
 | PMT | `pmt.py` | Weighted least squares of log per-capita consumption on household characteristics; R² in-sample and by 5-fold cross-validation with whole clusters held out. Out-of-fold scores feed the later stages. |
+| Boosted PMT | `mlpmt.py` | Supplementary comparator: gradient-boosted trees (scikit-learn `HistGradientBoostingRegressor`) on exactly the linear PMT's inputs, weights and cluster folds; hyperparameters fixed in advance, not tuned. Answers: would replacing the linear PMT with ML on the same survey data change the break-even rates? |
 | ML channel | `channels.py` | The phone data behind Aiken et al. (2022) are proprietary, so the ML channel is simulated and calibrated to their published national Spearman correlation (0.45). Two variants: **random error** (noise added to true consumption) and **structured error** (noise added to the PMT score, so it misses the same kinds of household). |
 | Self-report | `selfreport.py` | Reported consumption = survey consumption + reporting noise + strategic understatement for a share of households. Configurable: who misreports (uniform, or concentrated just above the cutoff), how much (understate by 25%, or claim to be poor), and noise level (low/medium/high). |
 | Evaluation | `evaluate.py` | Quota-based targeting measures following Aiken et al. (2022): weighted Spearman, AUC, recall, exclusion and inclusion error. |
@@ -91,6 +94,9 @@ Full results are in `results/tables/break_even.csv` and `results/figures/`. In t
   misreport, and as bad as the ML channel once 30–66% do.
 - Under tighter budgets (10% coverage), break-even rates fall: every channel gets worse, and self-report becomes more
   sensitive to misreporting.
+- Supplementary comparator: the boosted PMT improves on the linear PMT modestly (cross-validated R² 0.606 vs 0.570;
+  primary exclusion error 36.2% vs 37.9%). Break-even rates against it are lower in every configuration that crosses
+  (by 2.6 points on average; 13–25% of households under worst-case misreporting in the primary specification).
 - Sensitivity: restricting to the 5,035 households with a phone owner, closer to the sample on which the published ML
   accuracy was measured, changes primary-specification break-even rates by at most 2.4 points and changes no
   configuration's status. The few larger shifts (4% of configurations, secondary specifications) all raise break-even.
@@ -100,7 +106,8 @@ Full results are in `results/tables/break_even.csv` and `results/figures/`. In t
 | File | Contents |
 |---|---|
 | `results/tables/pmt_fit.csv` | PMT R² (in-sample and cross-validated) under household and person weights |
-| `results/tables/channel_evaluation.csv` | Targeting measures for the PMT and both ML variants, all specifications, mean and sd over seeds |
+| `results/tables/mlpmt_fit.csv` | Linear vs boosted PMT: R² (in-sample, cross-validated) and primary targeting measures |
+| `results/tables/channel_evaluation.csv` | Targeting measures for the linear PMT, boosted PMT and both ML variants, all specifications, mean and sd over seeds |
 | `results/tables/ml_calibration.csv` | Calibrated noise scale and achieved Spearman per ML variant |
 | `results/tables/sweep_curves.csv` | Exclusion and inclusion error at every misreporting share, for every configuration |
 | `results/tables/break_even.csv` | Break-even misreporting share per configuration and comparator, with status |

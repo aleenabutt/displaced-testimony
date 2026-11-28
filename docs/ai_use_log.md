@@ -19,3 +19,4 @@ boundary can be shown. Fill in the last column yourself: how you checked or chan
 | 2026-11-27 | Moved empty Untitled.ipynb into notebooks/; tested fresh clones on Python 3.11 (fails) and 3.12 (passes) and corrected the minimum version; added `--subset phone` sensitivity to sweep.py with a test; ran and compared it with the main results | Claude (via Desktop Commander) | |
 | 2026-11-27 | Flattened ml_calibration.csv header in channels.py; reran channels (other tables unchanged) | Claude (via Desktop Commander) | |
 | 2026-11-28 | Recorded supervisor approval in simulation_settings.md and decision_log.md; committed pmt_coefficients.csv | Claude (via Desktop Commander) | |
+| 2026-11-28 | Wrote `mlpmt.py` and tests/test_mlpmt.py (incl. leakage test); added the boosted PMT as a fourth comparator in channels.py and sweep.py; updated tests for 3/4 comparators; reran pipeline and verified all existing rows unchanged; updated README | Claude (via Desktop Commander) | |

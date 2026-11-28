@@ -30,8 +30,10 @@ from . import channels, evaluate, pmt, schema, selfreport
 
 HH_PATH = Path("data/interim/households.parquet")
 PMT_PATH = Path("data/interim/pmt_scores.parquet")
+MLPMT_PATH = Path("data/interim/mlpmt_scores.parquet")
 TABLES_DIR = Path("results/tables")
-COMPARATORS = ("pmt_oof", "ml_random", "ml_structured")
+# mlpmt_oof (boosted PMT, supplementary) is used when present in the input table
+COMPARATORS = ("pmt_oof", "mlpmt_oof", "ml_random", "ml_structured")
 
 
 SUBSETS = ("all", "phone")
@@ -76,8 +78,10 @@ def run_sweep(df: pd.DataFrame, n_seeds: int = 20, step: float = 0.05,
     rows = []
     for seed in range(n_seeds):
         ml = channels.build_ml_channels(df, seed=seed)
-        comp_scores = {"pmt_oof": df["pmt_oof"].to_numpy(float),
-                       **{k: v.score for k, v in ml.items()}}
+        comp_scores = {"pmt_oof": df["pmt_oof"].to_numpy(float)}
+        if "mlpmt_oof" in df.columns:
+            comp_scores["mlpmt_oof"] = df["mlpmt_oof"].to_numpy(float)
+        comp_scores.update({k: v.score for k, v in ml.items()})
         for s in sp:
             w, share, target = s["w"], s["share"], s["target"]
             for name, sc in comp_scores.items():
@@ -119,7 +123,7 @@ def break_even(curves: pd.DataFrame) -> pd.DataFrame:
     for (spec, pattern, size, noise), g in sr.groupby(["spec", "pattern", "size", "noise"], sort=False):
         g = g.sort_values("rate")
         r, e = g["rate"].to_numpy(), g["exclusion_error_mean"].to_numpy()
-        for c in COMPARATORS:
+        for c in [c for c in COMPARATORS if (spec, c) in comp.index]:
             target = comp[(spec, c)]
             above = np.flatnonzero(e >= target)
             if len(above) == 0:
@@ -147,6 +151,9 @@ def main(argv: list[str] | None = None) -> None:
 
     hh = schema.validate(pd.read_parquet(HH_PATH))
     df = hh.merge(pd.read_parquet(PMT_PATH), on="hhid", validate="one_to_one")
+    if not MLPMT_PATH.exists():
+        raise SystemExit(f"{MLPMT_PATH} missing: run `python -m displaced_testimony.mlpmt` first")
+    df = df.merge(pd.read_parquet(MLPMT_PATH), on="hhid", validate="one_to_one")
     df = apply_subset(df, a.subset)
     print(f"subset: {a.subset} ({len(df):,} households)")
     curves = summarise(run_sweep(df, a.seeds, a.step))

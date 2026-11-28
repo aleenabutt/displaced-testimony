@@ -2,14 +2,16 @@
 import pandas as pd
 import pytest
 
-from displaced_testimony import figures, pmt, sweep, synthetic
+from displaced_testimony import figures, mlpmt, pmt, sweep, synthetic
 
 
 @pytest.fixture(scope="module")
 def tables():
     hh = synthetic.make_synthetic_households(seed=1, n_clusters=40)
     _, oof = pmt.cross_validated(hh, seed=0)
-    curves = sweep.summarise(sweep.run_sweep(hh.assign(pmt_oof=oof), n_seeds=2, step=0.25))
+    _, gb = mlpmt.cross_validated(hh, seed=0)
+    curves = sweep.summarise(sweep.run_sweep(hh.assign(pmt_oof=oof, mlpmt_oof=gb),
+                                             n_seeds=2, step=0.25))
     return curves, sweep.break_even(curves)
 
 

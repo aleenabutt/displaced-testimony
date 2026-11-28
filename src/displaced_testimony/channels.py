@@ -35,6 +35,7 @@ PRIMARY_SHARE = 0.29     # Aiken et al. (2022) quota
 SECONDARY_SHARES = [0.10, 0.20, 0.30]
 HH_PATH = Path("data/interim/households.parquet")
 PMT_PATH = Path("data/interim/pmt_scores.parquet")
+MLPMT_PATH = Path("data/interim/mlpmt_scores.parquet")
 OUT_PATH = Path("data/interim/ml_scores.parquet")
 TABLES_DIR = Path("results/tables")
 
@@ -114,6 +115,8 @@ def run(df: pd.DataFrame, n_seeds: int = 20) -> tuple[pd.DataFrame, pd.DataFrame
     for seed in range(n_seeds):
         ml = build_ml_channels(df, seed=seed)
         scores = {"pmt_oof": df["pmt_oof"].to_numpy(float)}
+        if "mlpmt_oof" in df.columns:
+            scores["mlpmt_oof"] = df["mlpmt_oof"].to_numpy(float)
         scores.update({k: v.score for k, v in ml.items()})
         t = evaluation_table(df, scores)
         t["seed"] = seed
@@ -139,6 +142,8 @@ def main(argv: list[str] | None = None) -> None:
 
     hh = schema.validate(pd.read_parquet(HH_PATH))
     df = hh.merge(pd.read_parquet(PMT_PATH), on="hhid", validate="one_to_one")
+    if MLPMT_PATH.exists():
+        df = df.merge(pd.read_parquet(MLPMT_PATH), on="hhid", validate="one_to_one")
     summary, calib, seed0 = run(df, a.seeds)
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
