@@ -34,6 +34,21 @@ TABLES_DIR = Path("results/tables")
 COMPARATORS = ("pmt_oof", "ml_random", "ml_structured")
 
 
+SUBSETS = ("all", "phone")
+
+
+def apply_subset(df: pd.DataFrame, subset: str = "all") -> pd.DataFrame:
+    """'all' households, or 'phone': households with at least one resident phone
+    owner (sensitivity: Aiken et al.'s national ML accuracy was measured on
+    phone-matched households only). Everything downstream is recomputed on the
+    subset: targets, ML calibration and comparators."""
+    if subset == "all":
+        return df
+    if subset == "phone":
+        return df[df["any_phone"] == 1].reset_index(drop=True)
+    raise ValueError(f"unknown subset {subset!r}")
+
+
 def specs(df: pd.DataFrame) -> list[dict]:
     """Primary and secondary targeting specifications: weights, share, target."""
     y = np.log(df["pcexp"].to_numpy(float))
@@ -126,15 +141,20 @@ def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description="Run the misreporting sweep.")
     p.add_argument("--seeds", type=int, default=20)
     p.add_argument("--step", type=float, default=0.05)
+    p.add_argument("--subset", choices=SUBSETS, default="all",
+                   help="'phone' = sensitivity on households with a phone owner")
     a = p.parse_args(argv)
 
     hh = schema.validate(pd.read_parquet(HH_PATH))
     df = hh.merge(pd.read_parquet(PMT_PATH), on="hhid", validate="one_to_one")
+    df = apply_subset(df, a.subset)
+    print(f"subset: {a.subset} ({len(df):,} households)")
     curves = summarise(run_sweep(df, a.seeds, a.step))
     be = break_even(curves)
+    suffix = "" if a.subset == "all" else f"_{a.subset}"
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
-    curves.to_csv(TABLES_DIR / "sweep_curves.csv", index=False)
-    be.to_csv(TABLES_DIR / "break_even.csv", index=False)
+    curves.to_csv(TABLES_DIR / f"sweep_curves{suffix}.csv", index=False)
+    be.to_csv(TABLES_DIR / f"break_even{suffix}.csv", index=False)
 
     prim = be[be["spec"].str.startswith("primary")]
     wide = prim.pivot_table(index=["pattern", "size", "noise"], columns="comparator",
@@ -145,7 +165,7 @@ def main(argv: list[str] | None = None) -> None:
         print("\nSelf-report exclusion error with nobody misreporting (primary):")
         print(prim.drop_duplicates(["noise"])[["noise", "self_report_exclusion_at_0"]]
               .to_string(index=False))
-    print(f"wrote {TABLES_DIR}/sweep_curves.csv, {TABLES_DIR}/break_even.csv")
+    print(f"wrote {TABLES_DIR}/sweep_curves{suffix}.csv, {TABLES_DIR}/break_even{suffix}.csv")
 
 
 if __name__ == "__main__":

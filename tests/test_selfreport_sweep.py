@@ -119,3 +119,13 @@ def test_run_sweep_end_to_end_on_synthetic():
     assert set(curves["channel"]) == {"self_report", *sweep.COMPARATORS}
     assert len(be) == n_specs * 2 * 2 * 1 * 3      # specs x patterns x sizes x noise x comparators
     assert set(be["status"]) <= {"crossed", "not reached", "self-report never better"}
+
+
+def test_apply_subset_phone_keeps_only_phone_households():
+    hh = synthetic.make_synthetic_households(seed=2)
+    sub = sweep.apply_subset(hh, "phone")
+    assert (sub["any_phone"] == 1).all()
+    assert len(sub) == int((hh["any_phone"] == 1).sum()) < len(hh)
+    assert sweep.apply_subset(hh, "all") is hh
+    with pytest.raises(ValueError, match="subset"):
+        sweep.apply_subset(hh, "rural")

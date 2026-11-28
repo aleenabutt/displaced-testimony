@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "displaced-testimony"
 version = "0.1.0"
 description = "Simulation comparing proxy, calibrated ML and self-report targeting channels on the Togo EHCVM 2018/19"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 
 [tool.setuptools.packages.find]
 where = ["src"]

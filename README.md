@@ -25,7 +25,9 @@ pip install -e .
 pytest                      # 47 tests, synthetic data only, ~3 s
 ```
 
-Developed and tested with Python 3.14 on macOS; dependencies are pinned in `requirements.txt`.
+**Requires Python 3.12 or later** (the pinned versions do not install on 3.11). Tested with Python 3.12 and 3.14
+on macOS; dependencies are pinned in `requirements.txt`. Check with `python3 --version` before creating the
+environment; if needed, create it with a specific version, e.g. `python3.12 -m venv .venv`.
 
 ## Reproducing the results (needs the EHCVM data)
 
@@ -41,6 +43,12 @@ python -m displaced_testimony.pmt        # proxy means test     -> data/interim/
 python -m displaced_testimony.channels   # calibrated ML channel -> data/interim/ml_scores.parquet, results/tables/channel_evaluation.csv, ml_calibration.csv
 python -m displaced_testimony.sweep      # misreporting sweep   -> results/tables/sweep_curves.csv, break_even.csv
 python -m displaced_testimony.figures    # figures              -> results/figures/*.png, *.pdf
+```
+
+Sensitivity analysis (households with at least one phone owner; writes `*_phone.csv`):
+
+```bash
+python -m displaced_testimony.sweep --subset phone
 ```
 
 The whole pipeline runs in well under a minute. All random draws use fixed seeds, so the tables in `results/` are
@@ -83,6 +91,9 @@ Full results are in `results/tables/break_even.csv` and `results/figures/`. In t
   misreport, and as bad as the ML channel once 30–66% do.
 - Under tighter budgets (10% coverage), break-even rates fall: every channel gets worse, and self-report becomes more
   sensitive to misreporting.
+- Sensitivity: restricting to the 5,035 households with a phone owner, closer to the sample on which the published ML
+  accuracy was measured, changes primary-specification break-even rates by at most 2.4 points and changes no
+  configuration's status. The few larger shifts (4% of configurations, secondary specifications) all raise break-even.
 
 ## Outputs
 
@@ -93,6 +104,7 @@ Full results are in `results/tables/break_even.csv` and `results/figures/`. In t
 | `results/tables/ml_calibration.csv` | Calibrated noise scale and achieved Spearman per ML variant |
 | `results/tables/sweep_curves.csv` | Exclusion and inclusion error at every misreporting share, for every configuration |
 | `results/tables/break_even.csv` | Break-even misreporting share per configuration and comparator, with status |
+| `results/tables/*_phone.csv` | The same sweep and break-even tables for households with a phone owner (sensitivity) |
 | `results/figures/fig_sweep_primary` | Exclusion error against share misreporting, primary specification |
 | `results/figures/fig_break_even_by_coverage` | Break-even share against coverage (10/20/30%) |
 
@@ -137,7 +149,8 @@ docs/            data access, decisions, settings, logs
 ## Limitations
 
 - The ML channel is simulated, not trained: it matches published accuracy, not the behaviour of the deployed model.
-  Its national accuracy was measured on phone-matched households (4,171 of 6,171), which are not representative.
+  Its national accuracy was measured on phone-matched households (4,171 of 6,171), which are not representative;
+  a sensitivity run on households with a phone owner leaves the results essentially unchanged.
 - Reporting noise is random; measurement-error evidence suggests real errors are larger among poorer households.
 - The PMT receives truthful inputs, while all strategic misreporting falls on self-report.
 - Results describe a hypothetical national programme in Togo and are not generalised beyond it.
