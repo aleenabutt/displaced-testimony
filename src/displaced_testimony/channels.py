@@ -145,8 +145,9 @@ def main(argv: list[str] | None = None) -> None:
     pd.DataFrame({"hhid": df["hhid"], **seed0}).to_parquet(OUT_PATH, index=False)
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
     summary.to_csv(TABLES_DIR / "channel_evaluation.csv", index=False)
-    (calib.groupby("variant")[["sigma", "spearman_household"]].agg(["mean", "std"])
-     .to_csv(TABLES_DIR / "ml_calibration.csv"))
+    cal = calib.groupby("variant")[["sigma", "spearman_household"]].agg(["mean", "std"])
+    cal.columns = [f"{a}_{b}" for a, b in cal.columns]   # flat header for readability
+    cal.reset_index().to_csv(TABLES_DIR / "ml_calibration.csv", index=False)
 
     cols = ["spec", "score", "spearman_mean", "auc_mean", "recall_mean",
             "exclusion_error_mean", "exclusion_error_std", "inclusion_error_mean"]

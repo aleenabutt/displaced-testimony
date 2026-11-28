@@ -1,5 +1,3 @@
-,sigma,sigma,spearman_household,spearman_household
-,mean,std,mean,std
-variant,,,,
+variant,sigma_mean,sigma_std,spearman_household_mean,spearman_household_std
 ml_random,1.85078125,0.05747422817039736,0.45001353651054055,6.221715412179396e-05
 ml_structured,1.2304443359375,0.04322540437771009,0.44999209328325723,5.139810441266611e-05
