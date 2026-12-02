@@ -114,6 +114,11 @@ Full results are in `results/tables/break_even.csv` and `results/figures/`. In t
 | `results/tables/*_phone.csv` | The same sweep and break-even tables for households with a phone owner (sensitivity) |
 | `results/figures/fig_sweep_primary` | Exclusion error against share misreporting, primary specification |
 | `results/figures/fig_break_even_by_coverage` | Break-even share against coverage (10/20/30%) |
+| `results/figures/fig_s1_starting_points` | Supplementary S1: exclusion error of every channel before any misreporting, primary specification |
+| `results/figures/fig_s2_break_even_primary` | Supplementary S2: break-even share by noise, comparator, pattern and form, primary specification (hollow markers: not reached) |
+| `results/figures/fig_s3_boosted_vs_linear` | Supplementary S3: break-even against the linear PMT vs the boosted PMT |
+| `results/figures/fig_s4_phone_sensitivity` | Supplementary S4: break-even in the full sample against the phone-owner subsample |
+| `results/figures/fig_s5_reading_break_even` | Supplementary S5: how to read a break-even (one self-report curve against all four comparators, crossings marked) |
 
 All outputs are aggregates; none contain household-level data.
 
