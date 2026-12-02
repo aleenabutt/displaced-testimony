@@ -99,7 +99,7 @@ Full results are in `results/tables/break_even.csv` and `results/figures/`. In t
   (by 2.6 points on average; 10–25% of households under worst-case misreporting in the primary specification).
 - Sensitivity: restricting to the 5,035 households with a phone owner, closer to the sample on which the published ML
   accuracy was measured, changes primary-specification break-even rates by at most 2.4 points and changes no
-  configuration's status. The few shifts of more than 4 points (6 of the 129 configurations that cross, 4.7%, all in secondary specifications) are mostly upward: five raise break-even and one lowers it.
+  configuration's status. The few shifts of more than 5 points (6 of the 129 configurations that cross, 4.7%, all in secondary specifications) are mostly upward: five raise break-even and one lowers it.
 
 ## Outputs
 
