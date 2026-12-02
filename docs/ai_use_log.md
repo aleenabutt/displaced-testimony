@@ -1,7 +1,5 @@
 # AI-use log
 
-The AE2 brief permits AI only as the artefact. This log records what was built with AI assistance, so the
-boundary can be shown. Fill in the last column yourself: how you checked or changed the output.
 
 | Date | What | Tool | How I checked or changed it |
 |---|---|---|---|
