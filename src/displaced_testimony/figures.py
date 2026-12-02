@@ -2,10 +2,13 @@
 
 Usage (from the repo root, inside .venv)::
 
-    python -m displaced_testimony.figures
+    python -m displaced_testimony.figures                      # main figures (5.1, 5.2)
+    python -m displaced_testimony.figures --set supplementary  # supplementary S1-S5
+    python -m displaced_testimony.figures --set all
 
 Reads results/tables/sweep_curves.csv and results/tables/break_even.csv
-(written by ``python -m displaced_testimony.sweep``) and writes PNG (300 dpi)
+(written by ``python -m displaced_testimony.sweep``); the supplementary set also reads
+channel_evaluation.csv and break_even_phone.csv. It writes PNG (300 dpi)
 and PDF versions of each figure to results/figures/. No household data are read.
 """
 from __future__ import annotations
@@ -113,6 +116,194 @@ def fig_break_even_by_coverage(be: pd.DataFrame, noise: str = "medium",
     return fig
 
 
+# ---------------------------------------------------------------------------
+# Supplementary figures (S1-S5). Aggregate tables only.
+# ---------------------------------------------------------------------------
+ALL_COMP_STYLE = {  # all four comparators; distinct hue and marker (readable in greyscale)
+    "pmt_oof": {"color": "black", "marker": "o", "ls": "-", "label": "Linear PMT"},
+    "mlpmt_oof": {"color": "#009E73", "marker": "s", "ls": "-.", "label": "Boosted PMT"},
+    "ml_random": {"color": "#D55E00", "marker": "^", "ls": "--", "label": "ML, random error"},
+    "ml_structured": {"color": "#CC79A7", "marker": "v", "ls": ":", "label": "ML, structured error"},
+}
+SR_BLUE = "#0072B2"
+SR_SHADES = {"low": "#9ecae1", "medium": "#4292c6", "high": "#08519c"}  # light to dark = low to high noise
+NOISE_ORDER = ["low", "medium", "high"]
+NOISE_LABEL = {"low": "low (sd 0.10)", "medium": "medium (sd 0.25)", "high": "high (sd 0.50)"}
+KEY = ["spec", "pattern", "size", "noise", "comparator"]
+
+
+def paired_break_even(be: pd.DataFrame, a: str = "pmt_oof", b: str = "mlpmt_oof") -> pd.DataFrame:
+    """Configurations where self-report crosses BOTH comparators a and b.
+
+    Returns one row per configuration with columns ``x`` (break-even vs a) and ``y`` (vs b).
+    """
+    keys = [k for k in KEY if k != "comparator"]
+    x = be[(be["comparator"] == a) & be["break_even_rate"].notna()][keys + ["break_even_rate"]]
+    y = be[(be["comparator"] == b) & be["break_even_rate"].notna()][keys + ["break_even_rate"]]
+    m = x.merge(y, on=keys, suffixes=("_a", "_b"))
+    return m.rename(columns={"break_even_rate_a": "x", "break_even_rate_b": "y"})
+
+
+def phone_pairs(be: pd.DataFrame, be_phone: pd.DataFrame) -> pd.DataFrame:
+    """Break-even rates in the full sample (``full``) and phone-owner sample (``phone``),
+    for configurations that cross in both. ``shift`` = phone - full."""
+    m = be.merge(be_phone, on=KEY, suffixes=("_full", "_phone"))
+    m = m[m["break_even_rate_full"].notna() & m["break_even_rate_phone"].notna()].copy()
+    m["full"] = m["break_even_rate_full"]
+    m["phone"] = m["break_even_rate_phone"]
+    m["shift"] = m["phone"] - m["full"]
+    return m
+
+
+def fig_s1_starting_points(ce: pd.DataFrame, be: pd.DataFrame, spec: str = PRIMARY) -> plt.Figure:
+    """Exclusion error of every channel before any misreporting (primary specification)."""
+    rows = []
+    for key, st in ALL_COMP_STYLE.items():
+        r = ce[(ce["spec"] == spec) & (ce["score"] == key)]
+        if len(r):
+            rows.append((st["label"], float(r["exclusion_error_mean"].iloc[0]),
+                         float(r["exclusion_error_std"].fillna(0).iloc[0]), st["color"]))
+    sr = be[(be["spec"] == spec) & (be["size"] == "claim_poor") & (be["pattern"] == "uniform")
+            & (be["comparator"] == "pmt_oof")].set_index("noise")["self_report_exclusion_at_0"]
+    for noise in NOISE_ORDER:
+        if noise in sr.index:
+            rows.append((f"Self-report, {NOISE_LABEL[noise]}, no misreporting", float(sr[noise]), 0.0,
+                         SR_SHADES[noise]))
+    labels = [r[0] for r in rows][::-1]
+    vals = [r[1] for r in rows][::-1]
+    errs = [r[2] for r in rows][::-1]
+    cols = [r[3] for r in rows][::-1]
+    fig, ax = plt.subplots(figsize=(8.5, 4.2))
+    ax.barh(labels, vals, xerr=errs, color=cols, height=0.62, ecolor="black", capsize=2)
+    for i, v in enumerate(vals):
+        ax.text(v + 0.012, i, f"{v:.3f}", va="center", fontsize=8.5)
+    ax.set_xlim(0, 0.7)
+    ax.set_xlabel("Exclusion error at a 29% quota (share of poor households not selected)")
+    ax.grid(axis="x", alpha=0.3, lw=0.5)
+    ax.set_axisbelow(True)
+    fig.tight_layout()
+    return fig
+
+
+def fig_s2_break_even_primary(be: pd.DataFrame, spec: str = PRIMARY) -> plt.Figure:
+    """Break-even share misreporting by noise, comparator, pattern and form (primary spec).
+    Hollow markers at the right edge mean the break-even was not reached."""
+    d = be[be["spec"] == spec]
+    fig, axes = plt.subplots(2, 2, figsize=(9, 6.6), sharex=True, sharey=True)
+    ypos = {n: i for i, n in enumerate(NOISE_ORDER[::-1])}
+    for i, pattern in enumerate(["uniform", "concentrated"]):
+        for j, size in enumerate(["proportional", "claim_poor"]):
+            ax = axes[i, j]
+            for k, (comp, st) in enumerate(ALL_COMP_STYLE.items()):
+                g = d[(d["pattern"] == pattern) & (d["size"] == size) & (d["comparator"] == comp)]
+                for _, r in g.iterrows():
+                    y = ypos[r["noise"]] + (k - 1.5) * 0.12
+                    if pd.notna(r["break_even_rate"]):
+                        ax.plot(r["break_even_rate"], y, st["marker"], color=st["color"], ms=6.5)
+                    else:
+                        ax.plot(1.05, y, st["marker"], mfc="white", mec=st["color"], ms=6.5, mew=1.2)
+            ax.axvspan(1.0, 1.1, color="#eeeeee", zorder=0)
+            ax.set_title(f"{PATTERN_TITLE[pattern]};\nmisreporters {SIZE_TITLE[size]}", fontsize=9.5)
+            ax.set_xlim(0, 1.1)
+            ax.set_ylim(-0.6, 2.6)
+            ax.set_yticks(list(ypos.values()))
+            ax.set_yticklabels([f"{n} noise" for n in ypos])
+            ax.set_xticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
+            ax.grid(axis="x", alpha=0.3, lw=0.5)
+            if i == 1:
+                ax.set_xlabel("Break-even share of households misreporting")
+    handles = [plt.Line2D([], [], marker=st["marker"], ls="", color=st["color"], label=f"vs {st['label']}")
+               for st in ALL_COMP_STYLE.values()]
+    handles.append(plt.Line2D([], [], marker="o", ls="", mfc="white", mec="grey", label="not reached (shaded)"))
+    fig.legend(handles=handles, loc="lower center", ncol=5, fontsize=8.5, frameon=False)
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    return fig
+
+
+def fig_s3_boosted_vs_linear(be: pd.DataFrame) -> plt.Figure:
+    """Does a stronger statistical comparator lower the break-even? Linear vs boosted PMT."""
+    p = paired_break_even(be, "pmt_oof", "mlpmt_oof")
+    fig, ax = plt.subplots(figsize=(5.6, 5.4))
+    ax.plot([0, 0.45], [0, 0.45], color="grey", lw=1, ls="--")
+    prim = p["spec"] == PRIMARY
+    ax.scatter(p.loc[~prim, "x"], p.loc[~prim, "y"], s=26, color="#999999", label="secondary specifications")
+    ax.scatter(p.loc[prim, "x"], p.loc[prim, "y"], s=40, color=ALL_COMP_STYLE["mlpmt_oof"]["color"],
+               marker="s", label="primary specification")
+    ax.set_xlim(0, 0.45)
+    ax.set_ylim(0, 0.45)
+    ax.set_aspect("equal")
+    ax.set_xlabel("Break-even vs linear PMT")
+    ax.set_ylabel("Break-even vs boosted PMT")
+    below = int((p["y"] < p["x"]).sum())
+    msg = (f"{len(p)} configurations cross both\nboosted lower in {below}\n"
+           f"mean difference {float((p['y'] - p['x']).mean()):+.3f}") if len(p) else "no configuration crosses both"
+    ax.text(0.03, 0.97, msg, transform=ax.transAxes, va="top", fontsize=8.5)
+    ax.text(0.43, 0.405, "boosted = linear", rotation=45, ha="right", va="bottom", fontsize=8, color="grey")
+    ax.grid(alpha=0.3, lw=0.5)
+    ax.legend(loc="lower right", fontsize=8.5, frameon=False)
+    fig.tight_layout()
+    return fig
+
+
+def fig_s4_phone_sensitivity(be: pd.DataFrame, be_phone: pd.DataFrame, tol: float = 0.05) -> plt.Figure:
+    """Break-even in the full sample against the phone-owner subsample."""
+    p = phone_pairs(be, be_phone)
+    big = p["shift"].abs() > tol
+    fig, ax = plt.subplots(figsize=(5.6, 5.4))
+    ax.plot([0, 1], [0, 1], color="grey", lw=1, ls="--")
+    ax.fill_between([0, 1], [-tol, 1 - tol], [tol, 1 + tol], color="#dddddd", alpha=0.6, lw=0,
+                    label=f"within ±{tol:.2f}")
+    ax.scatter(p.loc[~big, "full"], p.loc[~big, "phone"], s=22, color=SR_BLUE, label="shift within band")
+    ax.scatter(p.loc[big, "full"], p.loc[big, "phone"], s=40, color="#D55E00", marker="D",
+               label="shift beyond band")
+    top = max(0.4, float(max(p["full"].max(), p["phone"].max())) + 0.06) if len(p) else 0.8
+    ax.set_xlim(0, top)
+    ax.set_ylim(0, top)
+    ax.set_aspect("equal")
+    ax.set_xlabel("Break-even, all households")
+    ax.set_ylabel("Break-even, phone-owner households")
+    ax.text(0.03, 0.97, f"{len(p)} configurations cross in both\n{int(big.sum())} shift by more than {tol:.2f}",
+            transform=ax.transAxes, va="top", fontsize=8.5)
+    ax.grid(alpha=0.3, lw=0.5)
+    ax.legend(loc="lower right", fontsize=8.5, frameon=False)
+    fig.tight_layout()
+    return fig
+
+
+def fig_s5_reading_break_even(curves: pd.DataFrame, be: pd.DataFrame, spec: str = PRIMARY,
+                              size: str = "claim_poor", noise: str = "medium") -> plt.Figure:
+    """How to read a break-even: one self-report curve against all four comparators, with each
+    crossing marked and dropped to the axis."""
+    comps = comparator_levels(curves, spec)
+    fig, axes = plt.subplots(1, 2, figsize=(9.5, 4.4), sharey=True)
+    for ax, pattern in zip(axes, ["uniform", "concentrated"]):
+        g = self_report_curve(curves, spec, pattern, size, noise)
+        x, m = g["rate"].to_numpy(), g["exclusion_error_mean"].to_numpy()
+        ax.plot(x, m, color=SR_BLUE, lw=2, label=f"Self-report ({noise} noise)")
+        for k, (comp, st) in enumerate(ALL_COMP_STYLE.items()):
+            if comp not in comps:
+                continue
+            ax.axhline(comps[comp], color=st["color"], ls=st["ls"], lw=1.2, label=st["label"])
+            r = be[(be["spec"] == spec) & (be["pattern"] == pattern) & (be["size"] == size)
+                   & (be["noise"] == noise) & (be["comparator"] == comp)]
+            if len(r) and pd.notna(r["break_even_rate"].iloc[0]):
+                b = float(r["break_even_rate"].iloc[0])
+                ax.plot([b, b], [0, comps[comp]], color=st["color"], ls=":", lw=1)
+                ax.plot(b, comps[comp], st["marker"], color=st["color"], ms=6)
+                ax.text(b, 0.02 + 0.06 * k, f"{b:.2f}", color=st["color"], fontsize=8, ha="center",
+                        va="bottom", bbox=dict(fc="white", ec="none", pad=0.8, alpha=0.9))
+        ax.set_title(PATTERN_TITLE[pattern], fontsize=9.5)
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 0.8)
+        ax.set_xlabel("Share of households misreporting (claim to be poor)")
+        ax.grid(alpha=0.3, lw=0.5)
+    axes[0].set_ylabel("Exclusion error")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=5, fontsize=8.5, frameon=False)
+    fig.tight_layout(rect=(0, 0.1, 1, 1))
+    return fig
+
+
 def save(fig: plt.Figure, stem: str, out_dir: Path = FIG_DIR) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = [out_dir / f"{stem}.png", out_dir / f"{stem}.pdf"]
@@ -127,13 +318,29 @@ def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description="Generate dissertation figures.")
     p.add_argument("--tables", type=Path, default=TABLES_DIR)
     p.add_argument("--out", type=Path, default=FIG_DIR)
+    p.add_argument("--set", choices=["main", "supplementary", "all"], default="main",
+                   help="which figures to write (default: main)")
     a = p.parse_args(argv)
-    curves = pd.read_csv(a.tables / "sweep_curves.csv", keep_default_na=True)
-    be = pd.read_csv(a.tables / "break_even.csv")
-    for col in ["pattern", "size", "noise"]:
-        curves[col] = curves[col].fillna("")
-    written = save(fig_sweep(curves), "fig_sweep_primary", a.out)
-    written += save(fig_break_even_by_coverage(be), "fig_break_even_by_coverage", a.out)
+    written: list[Path] = []
+    if a.set in ("main", "all"):
+        curves = pd.read_csv(a.tables / "sweep_curves.csv", keep_default_na=True)
+        be = pd.read_csv(a.tables / "break_even.csv")
+        for col in ["pattern", "size", "noise"]:
+            curves[col] = curves[col].fillna("")
+        written += save(fig_sweep(curves), "fig_sweep_primary", a.out)
+        written += save(fig_break_even_by_coverage(be), "fig_break_even_by_coverage", a.out)
+    if a.set in ("supplementary", "all"):
+        curves = pd.read_csv(a.tables / "sweep_curves.csv", keep_default_na=True)
+        for col in ["pattern", "size", "noise"]:
+            curves[col] = curves[col].fillna("")
+        be = pd.read_csv(a.tables / "break_even.csv")
+        be_phone = pd.read_csv(a.tables / "break_even_phone.csv")
+        ce = pd.read_csv(a.tables / "channel_evaluation.csv")
+        written += save(fig_s1_starting_points(ce, be), "fig_s1_starting_points", a.out)
+        written += save(fig_s2_break_even_primary(be), "fig_s2_break_even_primary", a.out)
+        written += save(fig_s3_boosted_vs_linear(be), "fig_s3_boosted_vs_linear", a.out)
+        written += save(fig_s4_phone_sensitivity(be, be_phone), "fig_s4_phone_sensitivity", a.out)
+        written += save(fig_s5_reading_break_even(curves, be), "fig_s5_reading_break_even", a.out)
     for path in written:
         print(f"wrote {path}")
 
