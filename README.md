@@ -23,7 +23,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .
-pytest                      # 54 tests, synthetic data only, ~15 s
+pytest                      # 59 tests, synthetic data only, ~25 s
 ```
 
 **Requires Python 3.12 or later** (the pinned versions do not install on 3.11). Tested with Python 3.12 and 3.14

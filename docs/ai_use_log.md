@@ -19,3 +19,4 @@
 | 2026-11-28 | Recorded supervisor approval in simulation_settings.md and decision_log.md; committed pmt_coefficients.csv | Claude (via Desktop Commander) | |
 | 2026-11-28 | Wrote `mlpmt.py` and tests/test_mlpmt.py (incl. leakage test); added the boosted PMT as a fourth comparator in channels.py and sweep.py; updated tests for 3/4 comparators; reran pipeline and verified all existing rows unchanged; updated README | Claude (via Desktop Commander) | |
 | 2026-12-02 | Wrote five supplementary figure functions and tests in `figures.py` / tests/test_figures.py; generated results/figures/fig_s1 to fig_s5 (PNG, PDF) from existing aggregate tables | Claude (cloud workspace; copied in via device bridge) | |
+| 2026-12-04 | Suggested dissertation title wordings in response to supervisor feedback (Aleena confirmed this use is allowed); corrected README test count; packaged the artefact zip and checked tests from a clean extract | Claude (chat; Desktop Commander) | |
